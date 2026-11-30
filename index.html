@@ -3,14 +3,56 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Wickra Playground — one spec, every language, byte-identical</title>
-    <meta
-      name="description"
-      content="Run one StrategySpec live, side by side, byte-identical in Python, Rust, JS and Go — entirely in the browser (WASM), no backend."
-    />
+    <title>Wickra Playground — one strategy in Python, Rust, JS and Go</title>
+    <!-- seo: begin -->
+    <meta name="description" content="Run one StrategySpec side by side in Python, Rust, JS and Go, entirely in your browser over WebAssembly, and watch every language produce the same report." />
+    <link rel="canonical" href="https://play.wickra.org/" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wickra" />
+    <meta property="og:url" content="https://play.wickra.org/" />
+    <meta property="og:title" content="Wickra Playground — one strategy in Python, Rust, JS and Go" />
+    <meta property="og:description" content="Run one StrategySpec side by side in Python, Rust, JS and Go, entirely in your browser over WebAssembly, and watch every language produce the same report." />
+    <meta property="og:image" content="https://playground.wickra.org/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Wickra Playground — one strategy in Python, Rust, JS and Go" />
+    <meta name="twitter:description" content="Run one StrategySpec side by side in Python, Rust, JS and Go, entirely in your browser over WebAssembly, and watch every language produce the same report." />
+    <meta name="twitter:image" content="https://playground.wickra.org/og-card.jpg" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Wickra Playground", "url": "https://play.wickra.org/", "description": "Run one StrategySpec side by side in Python, Rust, JS and Go, entirely in your browser over WebAssembly, and watch every language produce the same report.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web browser", "browserRequirements": "Requires JavaScript and WebAssembly", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "isPartOf": {"@type": "WebSite", "name": "Wickra", "url": "https://wickra.org/"}, "about": {"@id": "https://playground.wickra.org/#software"}}</script>
+    <style>
+      /* The page's own words, below the app: what it is and where it comes from. */
+      .wk-about { max-width: 960px; margin: 48px auto 32px; padding: 0 20px; font: 15px/1.6 system-ui, sans-serif; }
+      .wk-about h1 { font-size: 20px; line-height: 1.3; margin: 0 0 8px; }
+      .wk-about p { margin: 0 0 10px; }
+      .wk-about ul { display: flex; flex-wrap: wrap; gap: 4px 18px; list-style: none; padding: 0; margin: 0; }
+      .wk-about a { display: inline-block; padding: 6px 0; color: inherit; }
+      /* Touch screens: controls a finger can hit. */
+      @media (pointer: coarse) {
+        #app button, #app select, #app input:not([type="checkbox"]):not([type="radio"]) { min-height: 44px; }
+        #app footer a { display: inline-block; padding: 8px 2px; }
+      }
+    </style>
+    <!-- seo: end -->
   </head>
   <body>
     <div id="app"></div>
+    <section class="wk-about" aria-labelledby="wk-about-title">
+      <h1 id="wk-about-title">Wickra Playground: one strategy spec in Python, Rust, JavaScript and Go</h1>
+      <p>Write one StrategySpec and run it in four languages at once, all in this page over WebAssembly. Each language produces the same report, byte for byte. What the playground is and how it is built is on <a href="https://playground.wickra.org">playground.wickra.org</a>.</p>
+      <nav aria-label="Wickra">
+        <ul>
+          <li><a href="https://playground.wickra.org">About the playground</a></li>
+          <li><a href="https://backtest.wickra.org">Wickra Backtest</a></li>
+          <li><a href="https://wickra.org">Wickra — the indicator core</a></li>
+          <li><a href="https://github.com/wickra-lib/wickra-playground">Source on GitHub</a></li>
+        </ul>
+      </nav>
+    </section>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
