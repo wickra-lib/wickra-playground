@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
 
 permissions:
@@ -11,6 +12,7 @@ permissions:
 
 jobs:
   build:
+    if: ${{ !github.event.pull_request.draft }}
     name: Build & type-check (node ${{ matrix.node }})
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -45,6 +47,7 @@ jobs:
         run: npm run build
 
   lint:
+    if: ${{ !github.event.pull_request.draft }}
     name: Lint
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -60,6 +63,7 @@ jobs:
       - run: npm run lint
 
   test:
+    if: ${{ !github.event.pull_request.draft }}
     name: Test (vitest)
     runs-on: ubuntu-latest
     timeout-minutes: 10
