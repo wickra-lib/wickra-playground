@@ -28,6 +28,7 @@ on:
     - cron: '53 * * * *' # hourly at :53, after sync-from-engine at :43
   workflow_dispatch:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
     paths:
       - .github/workflows/pyodide-wheel.yml
@@ -46,6 +47,7 @@ concurrency:
 
 jobs:
   wheel:
+    if: ${{ !github.event.pull_request.draft }}
     name: Build and prove the wheel
     runs-on: ubuntu-latest
     timeout-minutes: 45 # backstop: emsdk + a release build of the extension
