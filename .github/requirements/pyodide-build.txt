@@ -24,7 +24,9 @@ cattrs==26.2.1 \
 certifi==2026.10.19 \
     --hash=sha256:035c1e85572b141bf1c3a3eff0e33a8eb74917522f2559075ff8d2fea780a1ae \
     --hash=sha256:42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b
-    # via requests
+    # via
+    #   pyodide-build
+    #   requests
 charset-normalizer==3.5.2 \
     --hash=sha256:01077390b03f7988f11d700a2194e69b119741a86b1a638b1db88891e3eced8e \
     --hash=sha256:01b0c0d2262a9e28e8484a278c7e1b5d650e3ac8cf2683d2967e25899f208bdf \
@@ -250,9 +252,9 @@ pygments==2.21.0 \
     --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9 \
     --hash=sha256:610ca751c9bc2492b38eb9a38a7fbc93edbbb2d7182edaf34e66ae493dee5c8c
     # via rich
-pyodide-build==0.39.2 \
-    --hash=sha256:77cc3d679c0bec5ce6798ff941491af320b52c2d522ea50415d9dd8d376c907b \
-    --hash=sha256:9041cbb02e561a253674a42aaf90a86c32a11867aee46a9d41d049173604f1d9
+pyodide-build==0.39.4 \
+    --hash=sha256:4bfa14ed4f856076748510dc9dd585b459f897ec8a1def95fe04993365cfaa26 \
+    --hash=sha256:9e1b75a8bce530d40d571759afd9b00b9bb3a85d9cd420f02973d4e6d48496a3
     # via -r pyodide-build.in
 pyodide-cli==0.5.0 \
     --hash=sha256:14df0797e791558b6976d4612f9df9619334f8914bfe3efbdd22e3886f5275b7 \
