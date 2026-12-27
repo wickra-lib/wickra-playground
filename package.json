@@ -16,22 +16,22 @@
     "node": ">=22"
   },
   "dependencies": {
-    "vue": "^3.5.44",
+    "vue": "^3.5.48",
     "wickra-backtest-wasm": "^0.2.3",
     "wickra-wasm": "^2.2.2"
   },
   "devDependencies": {
-    "@types/node": "^26.6.5",
-    "@vitejs/plugin-vue": "^6.0.10",
+    "@types/node": "^26.6.12",
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vue/eslint-config-typescript": "^14.1.0",
-    "eslint": "^10.15.0",
-    "eslint-plugin-vue": "^10.11.1",
-    "prettier": "^3.9.10",
-    "pyodide": "314.0.7",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "prettier": "^3.10.3",
+    "pyodide": "314.0.8",
     "typescript": "^6.0.3",
-    "vite": "^8.3.5",
+    "vite": "^8.4.4",
     "vite-plugin-wasm": "^3.6.0",
-    "vitest": "^5.0.5",
-    "vue-tsc": "^3.3.13"
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.3"
   }
 }
