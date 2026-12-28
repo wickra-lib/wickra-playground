@@ -1,0 +1,13 @@
+# Wickra Playground
+
+> Run one StrategySpec side by side in Python, Rust, JS and Go, entirely in your browser over WebAssembly, and watch every language produce the same report.
+
+Write one StrategySpec and run it in four languages at once, all in this page over WebAssembly. Each language produces the same report, byte for byte. What the playground is and how it is built is on playground.wickra.org (https://playground.wickra.org).
+
+## Links
+
+- [About the playground](https://playground.wickra.org)
+- [Wickra Backtest](https://backtest.wickra.org)
+- [Wickra — the indicator core](https://wickra.org)
+- [Source on GitHub](https://github.com/wickra-lib/wickra-playground)
+- [Wickra ecosystem](https://wickra.org/llms.txt): the core library and every product built on it.

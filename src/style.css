@@ -51,8 +51,17 @@ a:hover {
 
 h1,
 h2,
-h3 {
+h3,
+.app-title {
   line-height: 1.25;
+}
+
+/* The app's name, styled as the H1 it was (the browser's h1 defaults); the
+   page's one H1 is the description in index.html. */
+.app-title {
+  font-size: 2em;
+  font-weight: bold;
+  margin: 0.67em 0;
 }
 
 code,

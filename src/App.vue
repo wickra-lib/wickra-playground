@@ -30,7 +30,8 @@ onMounted(async () => {
 
 <template>
   <header>
-    <h1>Wickra Playground</h1>
+    <!-- The page's one H1 is the description in index.html; this is the app's name. -->
+    <p class="app-title">Wickra Playground</p>
     <p class="muted">
       One strategy spec, run byte-identical in Rust · JS · Go · Python — live in your browser, zero
       backend.
@@ -46,10 +47,13 @@ onMounted(async () => {
     </p>
   </header>
 
-  <main v-if="status === 'ready'">
-    <SpecEditor @spec-changed="specJson = $event" @preset-changed="presetKey = $event" />
-    <DataSource :preset-key="presetKey" @candles-changed="candlesJson = $event" />
-    <PanelGrid :candles-json="candlesJson" :spec-json="specJson" />
-    <AboutCore />
+  <!-- The <main> landmark stands in every state; its content waits for the core. -->
+  <main>
+    <template v-if="status === 'ready'">
+      <SpecEditor @spec-changed="specJson = $event" @preset-changed="presetKey = $event" />
+      <DataSource :preset-key="presetKey" @candles-changed="candlesJson = $event" />
+      <PanelGrid :candles-json="candlesJson" :spec-json="specJson" />
+      <AboutCore />
+    </template>
   </main>
 </template>
