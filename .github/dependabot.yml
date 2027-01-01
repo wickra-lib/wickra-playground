@@ -1,4 +1,17 @@
 version: 2
+
+# One pull request a month for the whole repository: every entry below joins the group `all`. The schedule and the
+# commit message are the group's -- GitHub refuses a commit-message or a limit in an entry of a group -- and what an
+# entry leaves out is said there by its `ignore`. An entry with a limit of 0 stays outside: security updates alone.
+multi-ecosystem-groups:
+  all:
+    schedule:
+      interval: monthly
+      time: "06:00"
+      timezone: "Etc/UTC"
+    commit-message:
+      prefix: "deps(all)"
+
 # Version updates were paused (open-pull-requests-limit: 0) until the first
 # wickra release, because the `wickra-*-wasm` packages this playground depends
 # on were not published and no Dependabot PR could go green. They are: the
@@ -9,57 +22,30 @@ updates:
   # The Vue 3 + Vite + TypeScript app (root package.json).
   - package-ecosystem: npm
     directory: '/'
-    schedule:
-      interval: monthly
-      time: '06:00'
-      timezone: 'Etc/UTC'
-    open-pull-requests-limit: 10
+    multi-ecosystem-group: all
+    patterns: ["*"]
     cooldown:
       default-days: 7
-    commit-message:
-      prefix: 'deps(npm)'
     # TypeScript 7 no longer exports `typescript/lib/tsc`, which vue-tsc
     # loads; until vue-tsc supports 7 the type-check would break on the bump.
     ignore:
       - dependency-name: 'typescript'
         update-types: ['version-update:semver-major']
-    groups:
-      wickra:
-        patterns: ['wickra-wasm', 'wickra-backtest-wasm']
-      npm:
-        patterns: ['*']
-        exclude-patterns: ['wickra-wasm', 'wickra-backtest-wasm']
 
   # The hash-locked build tool of pyodide-wheel.yml (pyodide-build and its
   # dependencies); regenerate the .txt from the .in when it moves.
   - package-ecosystem: pip
     directory: '/.github/requirements'
-    schedule:
-      interval: monthly
-      time: '06:00'
-      timezone: 'Etc/UTC'
-    open-pull-requests-limit: 10
+    multi-ecosystem-group: all
+    patterns: ["*"]
     cooldown:
       default-days: 7
-    commit-message:
-      prefix: 'deps(pip)'
-    groups:
-      pyodide-build:
-        patterns: ['*']
 
   # GitHub Actions — keeps the SHA-pinned actions current (Dependabot reads the
   # version comment after each pinned SHA and bumps both together).
   - package-ecosystem: github-actions
     directory: '/'
-    schedule:
-      interval: monthly
-      time: '06:00'
-      timezone: 'Etc/UTC'
-    open-pull-requests-limit: 10
+    multi-ecosystem-group: all
+    patterns: ["*"]
     cooldown:
       default-days: 7
-    commit-message:
-      prefix: 'deps(actions)'
-    groups:
-      github-actions:
-        patterns: ['*']
