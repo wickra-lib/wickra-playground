@@ -7,10 +7,10 @@ multi-ecosystem-groups:
   all:
     schedule:
       interval: monthly
-      time: "06:00"
-      timezone: "Etc/UTC"
+      time: '06:00'
+      timezone: 'Etc/UTC'
     commit-message:
-      prefix: "deps(all)"
+      prefix: 'deps(all)'
 
 # Version updates were paused (open-pull-requests-limit: 0) until the first
 # wickra release, because the `wickra-*-wasm` packages this playground depends
@@ -23,7 +23,7 @@ updates:
   - package-ecosystem: npm
     directory: '/'
     multi-ecosystem-group: all
-    patterns: ["*"]
+    patterns: ['*']
     cooldown:
       default-days: 7
     # TypeScript 7 no longer exports `typescript/lib/tsc`, which vue-tsc
@@ -37,7 +37,7 @@ updates:
   - package-ecosystem: pip
     directory: '/.github/requirements'
     multi-ecosystem-group: all
-    patterns: ["*"]
+    patterns: ['*']
     cooldown:
       default-days: 7
 
@@ -46,6 +46,6 @@ updates:
   - package-ecosystem: github-actions
     directory: '/'
     multi-ecosystem-group: all
-    patterns: ["*"]
+    patterns: ['*']
     cooldown:
       default-days: 7
